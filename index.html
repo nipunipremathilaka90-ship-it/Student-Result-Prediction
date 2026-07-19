@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Result Prediction</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 420px;
+            background: white;
+            margin: 60px auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #667eea;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5a67d8;
+        }
+
+        .result {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .pass {
+            color: rgb(3, 136, 3);
+        }
+
+        .fail {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>🎓 Student Result Prediction</h2>
+
+    <form action="/predict" method="post">
+
+        <input type="number" name="attendance" placeholder="Attendance %" required>
+
+        <input type="number" name="assignment" placeholder="Assignment Marks" required>
+
+        <input type="number" name="quiz" placeholder="Quiz Marks" required>
+
+        <input type="number" name="midexam" placeholder="Mid Exam Marks" required>
+
+        <button type="submit">Predict</button>
+
+    </form>
+
+    {% if prediction %}
+        <div class="result {% if prediction == 'PASS' %}pass{% else %}fail{% endif %}">
+            Prediction: {{ prediction }}
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
